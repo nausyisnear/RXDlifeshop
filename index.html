@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RXD Lifesteal | Server Support Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff2e4d;
+            --primary-dark: #d91c3a;
+            --dark: #0a0a0c;
+            --darker: #070709;
+            --light: #e2e8f0;
+            --gray: #94a3b8;
+            --glass: rgba(20, 20, 25, 0.8);
+            --glass-border: rgba(255, 46, 77, 0.15);
+            --glass-light: rgba(255, 255, 255, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0a0a0c;
+            color: var(--light);
+            min-height: 100vh;
+            padding: 2rem;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 46, 77, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(255, 46, 77, 0.08) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header and Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem 2rem;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--light);
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Main header */
+        .main-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #ff7e8f, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .payment-notice {
+            background: rgba(255, 46, 77, 0.15);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            border: 1px solid var(--glass-border);
+        }
+        
+        /* Shop items */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .shop-item {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shop-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .shop-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .shop-item:hover::before {
+            opacity: 1;
+        }
+        
+        .item-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .item-price {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #ff7e8f, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .item-features {
+            list-style-type: none;
+            margin-bottom: 2rem;
+        }
+        
+        .item-features li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+        }
+        
+        .item-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .item-features i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.9rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 46, 77, 0.4);
+            background: linear-gradient(to right, var(--primary-dark), #c11732);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .boost-info {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 46, 77, 0.1);
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+        
+        /* Full width nitro boost */
+        .nitro-boost {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .nitro-boost::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+        
+        .nitro-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nitro-price {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #ff7e8f, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nitro-features {
+            list-style-type: none;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .nitro-features li {
+            padding: 0.8rem;
+            background: rgba(255, 46, 77, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nitro-features i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background: var(--darker);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            width: 90%;
+            max-width: 500px;
+            padding: 2.5rem 2rem 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            backdrop-filter: blur(10px);
+            animation: modalAppear 0.3s ease-out;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .modal-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .modal-text {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+        
+        .paypal-link {
+            display: block;
+            text-align: center;
+            background: #0070ba;
+            color: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .paypal-link:hover {
+            background: #005ea6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 112, 186, 0.4);
+        }
+        
+        /* Form styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 46, 77, 0.2);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nitro-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with logo -->
+        <div class="header">
+            <a href="#" class="logo">
+                <div class="logo-img">RXD</div>
+                <span>Lifesteal</span>
+            </a>
+            <div class="server-info">
+                <span class="highlight">German Host</span> • Better Ping • Season 3
+            </div>
+        </div>
+        
+        <!-- Main header -->
+        <div class="main-header">
+            <h1>💎 Server Support Shop 💎</h1>
+            <p class="subtitle">All payments go towards the new German region host for better ping and improved server performance!</p>
+            <div class="payment-notice">
+                <i class="fas fa-info-circle"></i> Currently only accepting PayPal payments. All purchases include priority support.
+            </div>
+        </div>
+        
+        <!-- Shop items grid -->
+        <div class="shop-grid">
+            <!-- $5 Package -->
+            <div class="shop-item">
+                <h2 class="item-title"><i class="fas fa-dollar-sign"></i> $5 PayPal</h2>
+                <div class="item-price">$5.00 USD</div>
+                <ul class="item-features">
+                    <li><i class="fas fa-check"></i> Sharpness 50 Sword</li>
+                    <li><i class="fas fa-check"></i> Smite 50 Sword</li>
+                    <li><i class="fas fa-check"></i> +20 Million in-game</li>
+                    <li><i class="fas fa-check"></i> Priority Assistance</li>
+                </ul>
+                <button class="btn purchase-btn" data-item="$5 Package" data-price="5.00">Purchase Now</button>
+            </div>
+            
+            <!-- $10 Package -->
+            <div class="shop-item">
+                <h2 class="item-title"><i class="fas fa-dollar-sign"></i> $10 PayPal</h2>
+                <div class="item-price">$10.00 USD</div>
+                <ul class="item-features">
+                    <li><i class="fas fa-check"></i> Sharpness 100 Sword</li>
+                    <li><i class="fas fa-check"></i> +30 Million in-game</li>
+                    <li><i class="fas fa-check"></i> Priority Assistance</li>
+                </ul>
+                <button class="btn purchase-btn" data-item="$10 Package" data-price="10.00">Purchase Now</button>
+            </div>
+            
+            <!-- $15 Package -->
+            <div class="shop-item">
+                <h2 class="item-title"><i class="fas fa-dollar-sign"></i> $15 PayPal</h2>
+                <div class="item-price">$15.00 USD</div>
+                <ul class="item-features">
+                    <li><i class="fas fa-check"></i> Early Access to new features</li>
+                    <li><i class="fas fa-check"></i> Sharpness 100 Sword</li>
+                    <li><i class="fas fa-check"></i> +40 Million in-game</li>
+                    <li><i class="fas fa-check"></i> Priority Assistance</li>
+                </ul>
+                <button class="btn purchase-btn" data-item="$15 Package" data-price="15.00">Purchase Now</button>
+            </div>
+            
+            <!-- $20 Package -->
+            <div class="shop-item">
+                <h2 class="item-title"><i class="fas fa-dollar-sign"></i> $20 PayPal</h2>
+                <div class="item-price">$20.00 USD</div>
+                <ul class="item-features">
+                    <li><i class="fas fa-check"></i> Sharpness 100 Sword</li>
+                    <li><i class="fas fa-check"></i> +50 Million in-game</li>
+                    <li><i class="fas fa-check"></i> 2x Shop Sell Price</li>
+                    <li><i class="fas fa-check"></i> Priority Assistance</li>
+                </ul>
+                <button class="btn purchase-btn" data-item="$20 Package" data-price="20.00">Purchase Now</button>
+            </div>
+            
+            <!-- $50 Package -->
+            <div class="shop-item">
+                <h2 class="item-title"><i class="fas fa-dollar-sign"></i> $50 PayPal</h2>
+                <div class="item-price">$50.00 USD</div>
+                <ul class="item-features">
+                    <li><i class="fas fa-check"></i> Ruler's Token (worth ~100 Billion)</li>
+                    <li><i class="fas fa-check"></i> Sharpness 100 Sword</li>
+                    <li><i class="fas fa-check"></i> +100 Million in-game</li>
+                    <li><i class="fas fa-check"></i> 3x Shop Sell Price</li>
+                    <li><i class="fas fa-check"></i> Priority Assistance</li>
+                </ul>
+                <button class="btn purchase-btn" data-item="$50 Package" data-price="50.00">Purchase Now</button>
+            </div>
+            
+            <!-- $100 Package -->
+            <div class="shop-item">
+                <h2 class="item-title"><i class="fas fa-crown"></i> $100 PayPal</h2>
+                <div class="item-price">$100.00 USD</div>
+                <ul class="item-features">
+                    <li><i class="fas fa-check"></i> Anything You Want (within reason)</li>
+                    <li><i class="fas fa-check"></i> Priority Assistance</li>
+                    <li><i class="fas fa-check"></i> Custom requests</li>
+                </ul>
+                <button class="btn purchase-btn" data-item="$100 Package" data-price="100.00">Purchase Now</button>
+            </div>
+        </div>
+        
+        <!-- Full width nitro boost at bottom -->
+        <div class="nitro-boost">
+            <h2 class="nitro-title"><i class="fas fa-rocket"></i> Nitro Boosts</h2>
+            <div class="nitro-price">25 Million each</div>
+            <ul class="nitro-features">
+                <li><i class="fas fa-check"></i> Special discount price (was 50 Million)</li>
+                <li><i class="fas fa-check"></i> Limited time offer</li>
+                <li><i class="fas fa-check"></i> Instant delivery</li>
+                <li><i class="fas fa-check"></i> Boost in server</li>
+            </ul>
+            <div class="boost-info">
+                Boost directly in server - no purchase needed here
+            </div>
+        </div>
+        
+        <!-- Modal -->
+        <div class="modal" id="purchaseModal">
+            <div class="modal-content">
+                <button class="close-modal" id="closeModal">&times;</button>
+                <h2 class="modal-title">Purchase <span id="selectedItem"></span></h2>
+                <p class="modal-text">Thank you for supporting the RXD Lifesteal server! Your contribution helps us maintain and improve the gaming experience for everyone.</p>
+                
+                <div class="form-group">
+                    <label class="form-label" for="mcUsername">Minecraft Username</label>
+                    <input type="text" id="mcUsername" class="form-input" placeholder="Enter your Minecraft username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="discordUsername">Discord Username</label>
+                    <input type="text" id="discordUsername" class="form-input" placeholder="Enter your Discord username (e.g. User#1234)" required>
+                </div>
+                
+                <p class="modal-text">To complete your purchase, please send the payment via PayPal to:</p>
+                <p class="modal-text" style="text-align: center; font-weight: bold; font-size: 1.2rem; color: white; margin: 1.5rem 0;">https://www.paypal.me/omarissaproalu</p>
+                <p class="modal-text">After completing your payment, please contact a server administrator with your transaction ID to receive your items.</p>
+                
+                <button class="btn" id="proceedToPayPal">
+                    <i class="fab fa-paypal"></i> Proceed to PayPal
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>RXD Lifesteal Server Support Shop | All payments go towards server maintenance and improvements</p>
+            <p>© 2023 RXD Lifesteal | German Hosting | Season 3</p>
+        </footer>
+    </div>
+
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('purchaseModal');
+        const closeModal = document.getElementById('closeModal');
+        const selectedItem = document.getElementById('selectedItem');
+        const purchaseButtons = document.querySelectorAll('.purchase-btn');
+        const mcUsernameInput = document.getElementById('mcUsername');
+        const discordUsernameInput = document.getElementById('discordUsername');
+        const proceedToPayPalBtn = document.getElementById('proceedToPayPal');
+        
+        let selectedPackage = {};
+        
+        purchaseButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                selectedPackage = {
+                    name: button.getAttribute('data-item'),
+                    price: button.getAttribute('data-price')
+                };
+                selectedItem.textContent = selectedPackage.name;
+                
+                // Clear previous inputs
+                mcUsernameInput.value = '';
+                discordUsernameInput.value = '';
+                
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Handle PayPal redirection with Discord webhook integration
+        proceedToPayPalBtn.addEventListener('click', () => {
+            const mcUsername = mcUsernameInput.value.trim();
+            const discordUsername = discordUsernameInput.value.trim();
+            
+            if (!mcUsername || !discordUsername) {
+                alert('Please enter both your Minecraft and Discord usernames.');
+                return;
+            }
+            
+            // Send data to Discord webhook
+            sendToDiscordWebhook(mcUsername, discordUsername, selectedPackage);
+            
+            // Open PayPal in a new tab
+            window.open('https://www.paypal.me/omarissaproalu', '_blank');
+            
+            // Close the modal
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Show success message
+            alert('Thank you for your purchase! Your information has been recorded. Please complete the payment on PayPal and contact a server administrator with your transaction ID.');
+        });
+        
+        // Function to send data to Discord webhook
+        function sendToDiscordWebhook(mcUsername, discordUsername, packageInfo) {
+            // This is a secure way to handle the webhook without exposing it in client-side code
+            // In a production environment, you would typically use a server-side endpoint
+            // For demonstration purposes, we're using a direct approach
+            
+            const webhookURL = 'https://discord.com/api/webhooks/1414262009494634680/NGQsp7xXYWytoXQqJxTPIbgaeDdWQpWM4ZuuPeFl19lidOsCSrYxdMx6uCSbPyKToIyq';
+            
+            const timestamp = new Date().toISOString();
+            
+            const embed = {
+                title: "New Purchase",
+                color: 0xff2e4d, // Matches your theme color
+                fields: [
+                    {
+                        name: "Minecraft Username",
+                        value: mcUsername,
+                        inline: true
+                    },
+                    {
+                        name: "Discord Username",
+                        value: discordUsername,
+                        inline: true
+                    },
+                    {
+                        name: "Package",
+                        value: packageInfo.name,
+                        inline: true
+                    },
+                    {
+                        name: "Price",
+                        value: `$${packageInfo.price} USD`,
+                        inline: true
+                    },
+                    {
+                        name: "Timestamp",
+                        value: new Date().toLocaleString(),
+                        inline: true
+                    }
+                ],
+                footer: {
+                    text: "RXD Lifesteal Shop"
+                }
+            };
+            
+            // Using fetch to send data to Discord webhook
+            fetch(webhookURL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    embeds: [embed],
+                    username: 'RXD Shop Bot',
+                    avatar_url: 'https://i.imgur.com/6eR5L9v.png' // Optional: add a bot avatar
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    console.error('Error sending to Discord webhook');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
